@@ -1005,6 +1005,237 @@ kbd {
 }
 
 /* ==========================================================================
+   Dislocations Module Styles
+   ========================================================================== */
+
+.section-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 3px;
+  background: var(--paper-subtle);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 8px;
+}
+
+.section-tab {
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.section-tab:hover {
+  color: var(--ink-primary);
+}
+
+.section-tab.is-active {
+  background: var(--paper-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 2px rgba(24, 26, 31, 0.1);
+}
+
+.dislocations-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.disloc-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 8px;
+  background: var(--paper-bg);
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.disloc-nav-card:hover {
+  background: var(--paper-hover);
+  border-color: #cbc5b7;
+}
+
+.disloc-nav-card.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.disloc-nav-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.disloc-nav-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.disloc-nav-rel {
+  font-size: 12.5px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.disloc-nav-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.disloc-nav-card.is-active .disloc-nav-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dislocation-hud {
+  width: 288px;
+}
+
+.vec-inline {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.vec-arrow-wrap,
+.hat-wrap {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.2em;
+}
+
+.vec-arrow-wrap::before {
+  content: '→';
+  position: absolute;
+  top: -0.34em;
+  left: 52%;
+  transform: translateX(-50%) scaleX(0.88);
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hat-wrap::before {
+  content: '^';
+  position: absolute;
+  top: -0.34em;
+  left: 54%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-family: var(--font-serif);
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.vec-sub {
+  font-size: 0.68em;
+  font-style: italic;
+  margin-left: 0.5px;
+  vertical-align: -0.22em;
+}
+
+.hud-inline-legend {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 11px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.disloc-hud-summary {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.disloc-live-strip {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.disloc-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.disloc-kv strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.disloc-kv strong.is-fault-text {
+  color: #dc2626;
+}
+
+.dislocation-legend {
+  flex-wrap: wrap;
+  max-width: 480px;
+  row-gap: 4px;
+}
+
+.supercell-segmented.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.action-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 7px;
+  background: var(--paper-bg);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.action-pill-btn:hover {
+  background: var(--paper-hover);
+  border-color: #cbc5b7;
+}
+
+.action-pill-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 
